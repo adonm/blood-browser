@@ -1,0 +1,26 @@
+/// `browser`: pure-Blood embeddable headless web browser engine (HTML5, CSS3, Layout,
+/// ES2025 bytecode JS VM, DOM/CSSOM events & timers, DisplayList paint, RFC 6265bis cookies,
+/// forms, origin storage, responsive images, `@import`, `<base>`, `<meta refresh>`,
+/// syntax-highlighted `view-source:`, and built-in PDF viewer). Zero `unsafe`, zero FFI.
+Package {
+    name: "browser"
+    version: "0.1.0"
+    caps: [.Clock, .Fs, .Stdio]
+    deps: [
+        Dep { name: "web_cap", source: .Git { url: "https://github.com/adonm/blood-web-cap.git", tag: "v0.1.0" } }
+        Dep { name: "html", source: .Git { url: "https://github.com/adonm/blood-html.git", tag: "v0.3.0" } }
+        Dep { name: "css", source: .Git { url: "https://github.com/adonm/blood-css.git", tag: "v0.4.0" } }
+        Dep { name: "layout", source: .Git { url: "https://github.com/adonm/blood-layout.git", tag: "v0.6.1" } }
+        Dep { name: "js", source: .Git { url: "https://github.com/adonm/blood-js.git", tag: "v0.6.0" } }
+        Dep { name: "paint", source: .Git { url: "https://github.com/adonm/blood-paint.git", tag: "v0.1.0" } }
+        Dep { name: "web_storage", source: .Git { url: "https://github.com/adonm/blood-web-storage.git", tag: "v0.1.0" }, caps: [.Clock, .Fs, .Stdio] }
+        Dep { name: "browser_ipc", source: .Git { url: "https://github.com/adonm/blood-browser-ipc.git", tag: "v0.1.0" } }
+        Dep { name: "syntax", source: .Blood }
+        Dep { name: "pdf", source: .Blood }
+        Dep { name: "fuzzy", source: .Blood }
+    ]
+    grants: [
+        Grant { via: ["web_storage", "bsqlite"], caps: [.Clock, .Fs, .Stdio] }
+        Grant { via: ["web_storage", "kv"], caps: [.Fs] }
+    ]
+}
