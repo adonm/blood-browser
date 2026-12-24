@@ -1,3 +1,9 @@
+> **Moved to [`adonm/blood-web`](https://github.com/adonm/blood-web):** This package is now maintained inside the unified 10-package `blood-web` workspace at `pkg/browser`.
+>
+> ```sh
+> blood pkg add github:adonm/blood-web@v0.7.3 --path pkg/browser
+> ```
+
 # blood-browser (`browser`)
 
 Pure-[Blood](https://github.com/anomalyco/blood) (zero `unsafe`, zero FFI) embeddable headless web browser engine (`namespace browser`) uniting HTML5 parsing, CSS3 cascade & Color 4/5, block/flex/grid/table layout, ES2025 bytecode JavaScript execution, live DOM/CSSOM events & timers, DisplayList paint, RFC 6265bis cookies, forms, origin storage, and built-in document viewers.
